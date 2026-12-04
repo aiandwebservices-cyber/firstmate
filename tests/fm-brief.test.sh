@@ -604,6 +604,10 @@ test_scout_and_secondmate_load_decision_hold_policy() {
     "scout brief did not load the unresolved-decision policy before done"
   assert_grep "pass its shared completion gate for the report and any visual review" "$scout" \
     "scout brief did not cross-reference visual-review completion"
+  assert_grep "data/sample-investigation/raw/" "$scout" \
+    "scout brief did not require raw evidence under data/<id>/raw/"
+  assert_grep "query the production database read-only" "$scout" \
+    "scout brief did not require read-only production queries for live-product questions"
   FM_HOME="$home" FM_ROOT_OVERRIDE="$ROOT" FM_SECONDMATE_CHARTER='sample reviews' \
     "$ROOT/bin/fm-brief.sh" sample-mate --secondmate --no-projects >/dev/null 2>&1
   charter="$home/data/sample-mate/brief.md"
