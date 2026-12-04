@@ -429,6 +429,8 @@ Company facts live only in the company vault. The owner rule is \`AGENTS.md\` se
 # Definition of done
 Write your findings to \`$DATA/$ID/report.md\`.
 The report must stand alone: what you did, what you found, the evidence (commands run, output, file:line references), and what you recommend.
+Save every script you run and every raw output (CSV, JSON, command output) under \`$DATA/$ID/raw/\` as you work. The report must cite the raw file for each number. Cleanup must never delete that folder.
+When the question concerns a live product's data, usage or scale, query the production database read-only (SELECT only, aggregate counts, no secrets, no personal data). Do not rely only on code or docs.
 Before reporting done, read and follow \`$FM_ROOT/.agents/skills/decision-hold-lifecycle/SKILL.md\` and pass its shared completion gate for the report and any visual review.
 When the report is complete, append \`done: {one-line conclusion}\` to the status file and stop.
 If your findings reveal work that should ship (e.g. you reproduced a bug and the fix is clear), say so in the report; firstmate may promote this task in place, and you would then receive mode-specific ship instructions as a follow-up message.
