@@ -888,6 +888,7 @@ test_ship_and_scout_carry_company_brain_section() {
     fi
     assert_grep "# Company brain" "$home/data/$id/brief.md" "$kind brief lost the Company brain section"
     assert_grep "brain-sync-protocol.md" "$home/data/$id/brief.md" "$kind brief lost the vault sync pointer"
+    assert_grep "# Heavy checks" "$home/data/$id/brief.md" "$kind brief lost the Heavy checks rule"
   done
   pass "fm-brief.sh: ship and scout briefs carry the Company brain section"
 }

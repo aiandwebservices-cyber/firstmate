@@ -426,6 +426,10 @@ Cite the note path. If the vault has no answer, say UNKNOWN.
 At the end, put new decisions and research into a vault note through a vault PR (see \`00-Meta/brain-sync-protocol.md\` in the vault).
 Company facts live only in the company vault. The owner rule is \`AGENTS.md\` section 6.
 
+# Heavy checks
+In project worktrees, never run a full-repo typecheck (\`tsc --noEmit\` on the whole project, \`pnpm typecheck\`), a full test suite, or \`local-check --full\`: one run used 7.6 GB.
+Run changed-files typecheck and related tests only, follow the project's \`AGENTS.md\` check commands, and let the PR's required CI checks be the full proof.
+
 # Definition of done
 Write your findings to \`$DATA/$ID/report.md\`.
 The report must stand alone: what you did, what you found, the evidence (commands run, output, file:line references), and what you recommend.
@@ -555,6 +559,10 @@ Before answering any company, product, pricing, dealer, or decision question, se
 Cite the note path. If the vault has no answer, say UNKNOWN.
 At the end, put new decisions and research into a vault note through a vault PR (see \`00-Meta/brain-sync-protocol.md\` in the vault).
 Company facts live only in the company vault. The owner rule is \`AGENTS.md\` section 6.
+
+# Heavy checks
+In project worktrees, never run a full-repo typecheck (\`tsc --noEmit\` on the whole project, \`pnpm typecheck\`), a full test suite, or \`local-check --full\`: one run used 7.6 GB.
+Run changed-files typecheck and related tests only, follow the project's \`AGENTS.md\` check commands, and let the PR's required CI checks be the full proof.
 
 # Project memory
 If \`AGENTS.md\` or \`CLAUDE.md\` already exists, or if this task produced durable project-intrinsic knowledge, run \`$FM_ROOT/bin/fm-ensure-agents-md.sh .\` in the worktree.
