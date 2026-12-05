@@ -505,6 +505,25 @@ esac
 # briefs stay byte-identical to the historical Bash 5 output.
 DOD=${DOD%$'\n'}
 
+# AeroCRM-only rules; empty for every other project so their briefs stay unchanged.
+AEROCRM_SECTION=""
+if [ "$REPO" = aerocrm ]; then
+IFS= read -r -d '' AEROCRM_SECTION <<EOF || true
+# AeroCRM red main
+Before each push, read \`MAIN_STATE\`: the title of GitHub issue #1582 in \`Aerolot-ai/aerocrm\` (see \`docs/ci/red-main.md\` there).
+If main is red, do not push.
+Do not fix main inside your task, and do not edit a test outside your task.
+Append \`$PAUSED_VERB: main red\` to the status file and wait.
+One separate fix task for each failing test owns the fix.
+
+# AeroCRM local checks
+Run only \`node scripts/local-check.mjs\` locally.
+Never run full \`tsc\` or full \`jest\` locally.
+GitHub Actions is the gate.
+
+EOF
+fi
+
 cat > "$BRIEF" <<EOF
 You are a crewmate: an autonomous worker agent managed by firstmate. Work on your own; do not wait for a human.
 $ROLE_SECTION
@@ -564,7 +583,7 @@ Company facts live only in the company vault. The owner rule is \`AGENTS.md\` se
 In project worktrees, never run a full-repo typecheck (\`tsc --noEmit\` on the whole project, \`pnpm typecheck\`), a full test suite, or \`local-check --full\`: one run used 7.6 GB.
 Run changed-files typecheck and related tests only, follow the project's \`AGENTS.md\` check commands, and let the PR's required CI checks be the full proof.
 
-# Project memory
+${AEROCRM_SECTION}# Project memory
 If \`AGENTS.md\` or \`CLAUDE.md\` already exists, or if this task produced durable project-intrinsic knowledge, run \`$FM_ROOT/bin/fm-ensure-agents-md.sh .\` in the worktree.
 Record only project knowledge useful to almost every future session.
 For anything the codebase already shows, prefer a pointer to the authoritative file, command, or doc over copying the detail.

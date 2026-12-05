@@ -894,3 +894,25 @@ test_ship_and_scout_carry_company_brain_section() {
 }
 
 test_ship_and_scout_carry_company_brain_section
+
+test_aerocrm_ship_brief_carries_red_main_and_local_check_rules() {
+  local home brief proj
+  home="$TMP_ROOT/aerocrm-home"
+  mkdir -p "$home/data"
+  FM_HOME="$home" "$ROOT/bin/fm-brief.sh" acrm-ship aerocrm >/dev/null 2>&1 || fail "aerocrm ship scaffold failed"
+  brief="$home/data/acrm-ship/brief.md"
+  assert_grep "# AeroCRM red main" "$brief" "aerocrm ship brief lost the red-main section"
+  assert_grep "issue #1582" "$brief" "aerocrm ship brief lost the MAIN_STATE issue pointer"
+  assert_grep "paused: main red" "$brief" "aerocrm ship brief lost the main-red pause status"
+  assert_grep "# AeroCRM local checks" "$brief" "aerocrm ship brief lost the local-check section"
+  assert_grep "node scripts/local-check.mjs" "$brief" "aerocrm ship brief lost the local-check command"
+  for proj in some-proj firstmate; do
+    FM_HOME="$home" "$ROOT/bin/fm-brief.sh" "other-$proj" "$proj" >/dev/null 2>&1 || fail "$proj ship scaffold failed"
+    brief="$home/data/other-$proj/brief.md"
+    assert_no_grep "AeroCRM" "$brief" "$proj ship brief leaked the AeroCRM section"
+    assert_grep "# Project memory" "$brief" "$proj ship brief lost the Project memory section"
+  done
+  pass "fm-brief.sh: only aerocrm ship briefs carry the red-main and local-check rules"
+}
+
+test_aerocrm_ship_brief_carries_red_main_and_local_check_rules
